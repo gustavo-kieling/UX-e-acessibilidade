@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Digital Seguro - Segurança Fácil para a Melhor Idade</title>
+     border: 2px solid var(--border-color);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      scroll-margin-top: 100px; /* Ajuda a focar ao clicar no link âncora */
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .section-header svg {
+      width: 36px;
+      height: 36px;
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: var(--font-subtitle-size);
+      color: var(--text-primary);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-secondary);
+    }
+
+</head>
+<body>
+
+  <!-- INPUTS DE CONTROLE PARA OS HACKS CSS (ACESSABILIDADE) -->
+  <input type="checkbox" id="contrast-checkbox" aria-label="Ativar Alto Contraste">
+  <input type="checkbox" id="zoom-checkbox" aria-label="Aumentar Tamanho da Letra">
+
+  <div class="app-wrapper">
+
+    <!-- BARRA DE ACESSIBILIDADE FIXA -->
+    <nav class="accessibility-bar" aria-label="Controles de Acessibilidade">
+      <div class="accessibility-container">
+        <span class="bar-title">⚙️ Controles para Facilitar a Leitura:</span>
+        <div class="btn-group">
+          <!-- O clique nestas labels ativa os inputs ocultos -->
+          <label for="zoom-checkbox" class="acc-btn btn-zoom" title="Aumentar o tamanho do texto do aplicativo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            Letra Maior
+          </label>
+          <label for="contrast-checkbox" class="acc-btn btn-contrast" title="Mudar cores para melhor leitura no escuro ou sol forte">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 18a6 6 0 1 0 0-12v12z"></path></svg>
+            Alto Contraste
+          </label>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL DO APP -->
+    <main class="container">
+      
+      <!-- CABEÇALHO -->
+      <header>
+        <div class="logo-container" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h1>Guia Digital Seguro</h1>
+        <p class="subtitle">O seu companheiro de confiança para navegar pela internet de cabeça fria, protegendo sua privacidade e seu bolso.</p>
+      </header>
+
+      <!-- BOTÕES DE ATALHO RÁPIDO -->
+      <div class="quick-menu" aria-label="Menu Rápido">
+        <a href="#dicas" class="menu-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Dicas Práticas
+        </a>
+        <a href="#simulador" class="menu-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Jogo Fato ou Fake
+        </a>
+        <a href="#dicionario" class="menu-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Significado de Palavras
+        </a>
+        <a href="#sos" class="menu-card sos-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          Cai num golpe? Ajuda urgente
+        </a>
+      </div>
+
+      <!-- SEÇÃO 1: DICAS DE OURO -->
+      <section id="dicas">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <h2>Dicas de Ouro de Segurança</h2>
+        </div>
+        <p>Clique nas perguntas abaixo para abrir o conselho passo a passo. Nós explicamos tudo de um jeito bem simples!</p>
+
+        <!-- DICA 1 -->
+        <details>
+          <summary>Como proteger o meu WhatsApp de criminosos?</summary>
+          <div class="details-content">
+            <p>O WhatsApp é o local onde mais ocorrem golpes hoje em dia. Veja como se proteger de maneira muito fácil:</p>
+            <ul>
+              <li><strong>Desconfie de número novo:</strong> Se algum parente mandar mensagem dizendo que trocou de número, não salve o contato imediatamente. Ligue para o número antigo do parente para confirmar se ele realmente mudou de número de telefone.</li>
+              <li><strong>Nunca mande dinheiro com pressa:</strong> Golpistas usam urgência ("vó, preciso pagar uma conta agora senão vou ter problemas!"). Respire fundo e tente ligar para a pessoa antes de enviar qualquer valor por PIX.</li>
+              <li><strong>Proteja sua foto de perfil:</strong> Vá nas configurações do seu WhatsApp e configure para que apenas seus contatos salvos vejam a sua foto. Assim, desconhecidos não podem clonar seu visual.</li>
+            </ul>
+            <div class="tip-highlight">
+              💡 Lembre-se: O WhatsApp nunca liga pedindo código de confirmação. Se receber um torpedo com código, não passe para ninguém.
+            </div>
+          </div>
+        </details>
+
+        <!-- DICA 2 -->
+        <details>
+          <summary>Como saber se uma ligação do banco é verdadeira?</summary>
+          <div class="details-content">
+            <p>Este golpe é muito perigoso: alguém liga fingindo ser funcionário do banco dizendo que há uma compra suspeita no seu cartão.</p>
+            <ul>
+              <li><strong>O banco nunca pede sua senha por ligação:</strong> Se o atendente pedir sua senha, os números do cartão ou pedir para você digitar a senha no teclado do telefone, desligue na hora. É golpe!</li>
+              <li><strong>Desligue e ligue você mesmo:</strong> Se ficar com medo da história contada na ligação, desligue imediatamente. Pegue seu cartão físico, veja o número de telefone de atendimento que fica escrito atrás dele, e ligue para tirar a dúvida diretamente.</li>
+              <li><strong>Não faça transferências para "resolver problemas":</strong> O banco nunca pede para você transferir dinheiro para "contas seguras" para proteger seus fundos de um ataque. Isso não existe.</li>
+            </ul>
+            <div class="tip-highlight">
+              💡 Dica importante: Se desligar e for ligar em seguida, use o celular de um amigo ou espere 5 minutos. Alguns bandidos mantêm a linha do telefone presa para fazer você acreditar que está ligando para o banco de verdade.
+            </div>
+          </div>
+        </details>
+
+        <!-- DICA 3 -->
+        <details>
+          <summary>Como criar senhas seguras que eu consiga lembrar?</summary>
+          <div class="details-content">
+            <p>Usar a mesma senha para tudo ou usar datas fáceis como aniversário ou ano de nascimento é um prato cheio para golpistas. Vamos mudar isso de um jeito muito simples!</p>
+            <p><strong>Crie uma senha de "frase com música" ou "frase de vida":</strong></p>
+            <ul>
+              <li>Em vez de usar <code>123456</code> ou <code>maria1950</code>, use uma frase que você goste muito, abreviada ou por extenso.</li>
+              <li>Exemplo de frase: <em>"Eu amo as flores amarelas de 1975"</em></li>
+              <li>Sua senha pode ser: <code>EuAmoFlores75!</code></li>
+              <li>Essa senha é incrivelmente forte para robôs do mal e muito fácil de você lembrar na sua mente de forma permanente.</li>
+            </ul>
+            <div class="tip-highlight">
+              💡 Regra de ouro: Nunca guarde suas senhas coladas com fita adesiva atrás do celular ou do cartão de crédito. É melhor anotá-las em um caderno de papel bem escondido dentro de casa.
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SEÇÃO 2: SIMULADOR FATO OU FAKE -->
+      <section id="simulador">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <h2>Jogo do Fato ou Fake (Treine seus olhos)</h2>
+        </div>
+        <p>Vamos treinar como você agiria no mundo real. Leia a situação abaixo e escolha a melhor resposta para descobrir se você está seguro!</p>
+
+        <!-- PERGUNTA 1 -->
+        <div class="quiz-card">
+          <p style="font-weight: bold; margin-bottom: 0.5rem; color: var(--text-primary);">Situação 1: O parente precisando de ajuda urgente</p>
+          <div class="quiz-scenario">
+            "Olá vovô, troquei de número de telefone! Salve o novo aí. Estou com um problema sério no banco e preciso pagar uma conta de R$ 350 urgente hoje, você consegue me emprestar por PIX que amanhã eu te devolvo?"
+          </div>
+
+          <!-- Div que envelopará os radios e os resultados para permitir a conexão via CSS -->
+          <div class="quiz-interactive-area">
+            <div class="quiz-options">
+              <!-- Inputs e suas respectivas labels -->
+              <input type="radio" name="q1" id="q1-wrong" class="quiz-input">
+              <label for="q1-wrong" class="quiz-label">
+                🔴 Opção A: Fazer o PIX na hora! Afinal, meu neto amado precisa de socorro rápido.
+              </label>
+
+              <input type="radio" name="q1" id="q1-correct" class="quiz-input">
+              <label for="q1-correct" class="quiz-label">
+                🟢 Opção B: Ligar imediatamente para o número de telefone antigo dele ou para a mãe dele para confirmar a história.
+              </label>
+            </div>
+
+            <!-- Resposta Errada (Revelada pelo CSS) -->
+            <div class="result-box wrong res-q1-wrong">
+              <h3>🚨 Cuidado! Esta opção é Perigosa!</h3>
+              <p>Os golpistas se aproveitam exatamente do nosso carinho pela família para nos pressionar a enviar dinheiro rapidamente. Se você fizer o PIX, dificilmente verá esse dinheiro novamente.</p>
+              <p><strong>Atitude correta:</strong> Sempre ligue para conferir, mesmo que o suposto neto insista que não pode atender ou fale que está sem tempo.</p>
+            </div>
+
+            <!-- Resposta Correta (Revelada pelo CSS) -->
+            <div class="result-box correct res-q1-correct">
+              <h3>🎉 Muito bem! Excelente decisão!</h3>
+              <p>Você agiu perfeitamente. Ligar para confirmar em um canal seguro (como o telefone antigo da pessoa ou para outros familiares) destrói qualquer chance de sucesso do golpista.</p>
+              <p>Lembre-se sempre: <strong>QUEM TEM APRESSA ENVIANDO PIX, AJUDA OS BANDIDOS.</strong> Confirme primeiro!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERGUNTA 2 -->
+        <div class="quiz-card" style="margin-top: 2rem;">
+          <p style="font-weight: bold; margin-bottom: 0.5rem; color: var(--text-primary);">Situação 2: Prêmio ou Sorteio Surpresa</p>
+          <div class="quiz-scenario">
+            Você recebe uma mensagem de texto (SMS) no celular: "PARABÉNS! Você ganhou um prêmio de R$ 5.000 das Lojas Muito Baratas! Para resgatar o seu prêmio gratuitamente, clique neste link agora: www.premio-gratis-urgente.com"
+          </div>
+
+          <div class="quiz-interactive-area">
+            <div class="quiz-options">
+              <input type="radio" name="q2" id="q2-correct" class="quiz-input">
+              <label for="q2-correct" class="quiz-label">
+                🟢 Opção A: Apagar a mensagem imediatamente. Eu não entrei em nenhum sorteio recentemente.
+              </label>
+
+              <input type="radio" name="q2" id="q2-wrong" class="quiz-input">
+              <label for="q2-wrong" class="quiz-label">
+                🔴 Opção B: Clicar no link rápido para não perder o prazo de recebimento do dinheiro.
+              </label>
+            </div>
+
+            <!-- Resposta Correta -->
+            <div class="result-box correct res-q2-correct">
+              <h3>🎉 Parabéns! Você é nota 10 em segurança!</h3>
+              <p>Ninguém distribui dinheiro de graça na internet. Clicar em links de prêmios que você não participou é uma das principais formas que criminosos usam para roubar dados pessoais ou infectar seu celular.</p>
+              <p>Apagar a mensagem é a atitude correta e mais segura.</p>
+            </div>
+
+            <!-- Resposta Errada -->
+            <div class="result-box wrong res-q2-wrong">
+              <h3>🚨 Atenção! Links perigosos!</h3>
+              <p>Ao clicar nesse link, você pode ser levado a um site falso que finge ser oficial, onde pedirão seus dados pessoais e até dados bancários para "depositar o prêmio". Na verdade, eles usarão seus dados para roubar seu dinheiro real.</p>
+              <p><strong>A regra é clara:</strong> Se parece bom demais para ser verdade, é golpe!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: DICIONÁRIO DIGITAL -->
+      <section id="dicionario">
+        <div class="section-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"></path></svg>
+          <h2>O Dicionário Descomplicado da Internet</h2>
+        </div>
+        <p>A internet está cheia de termos difíceis. Vamos traduzir as palavras mais comuns para o bom português!</p>
+
+        <div class="dictionary-grid">
+          <div class="term-card">
+            <div class="term-title">🔗 Link (Endereço)</div>
+            <p>São aqueles textos escritos de cor azul com um risco embaixo (sublinhado) que levam você para outra página quando clicados. Só clique neles se tiver certeza absoluta de quem enviou.</p>
+          </div>
+
+          <div class="term-card">
+            <div class="term-title">💸 PIX</div>
+            <p>É um sistema moderno do seu banco que permite mandar dinheiro para outra pessoa pelo celular instantaneamente, 24 horas por dia. O PIX não tem cancelamento rápido, então confirme bem o nome de quem vai receber antes de confirmar com sua senha.</p>
+          </div>
+
+          <div class="term-card">
+            <div class="term-title">🔑 Senha</div>
+            <p>É a sua chave secreta pessoal. Ela funciona como um cadeado para trancar sua conta do banco, redes sociais ou celular. Ela deve ser guardada de forma secreta e nunca revelada por WhatsApp ou telefone.</p>
+          </div>
+
+          <div class="term-card">
+            <div class="term-title">⚠️ Vírus / Golpe</div>
+            <p>São truques digitais criados por pessoas mal-intencionadas para tentar invadir seu aparelho ou enganar você para conseguir dinheiro de forma ilícita.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: ESPAÇO SOS -->
+      <section id="sos" class="sos-container">
+        <div class="section-header sos-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <h2 style="color: var(--warning-color);">Espaço SOS: O que fazer se caiu em um golpe?</h2>
+        </div>
+        <p style="color: var(--text-primary); font-weight: 500;">Antes de tudo: Mantenha a calma. Isso acontece com milhares de pessoas todos os dias, você não tem culpa alguma de ser enganado por golpistas profissionais. Siga estes passos imediatamente:</p>
+
+        <ol class="sos-steps">
+          <li class="sos-step">
+            <div class="sos-number" aria-hidden="true">1</div>
+            <div class="sos-text">
+              <h3>Ligue Imediatamente para o seu Banco</h3>
+              <p>Muitos bancos conseguem bloquear o dinheiro que você enviou se você agir muito rápido. Peça para falar com a equipe de "Segurança" ou fale sobre o "Mecanismo Especial do PIX (MED)".</p>
+            </div>
+          </li>
+
+          <li class="sos-step">
+            <div class="sos-number" aria-hidden="true">2</div>
+            <div class="sos-text">
+              <h3>Peça Ajuda para alguém Próximo</h3>
+              <p>Chame um filho, neto, vizinho ou amigo de total confiança. Ter alguém ao seu lado vai te ajudar a pensar com clareza e fazer os procedimentos necessários sem desespero.</p>
+            </div>
+          </li>
+
+          <li class="sos-step">
+            <div class="sos-number" aria-hidden="true">3</div>
+            <div class="sos-text">
+              <h3>Faça um Boletim de Ocorrência (B.O.)</h3>
+              <p>Isso pode ser feito pela internet mesmo ou indo na delegacia mais próxima de você. O B.O. é um documento oficial indispensável para que o banco possa te reembolsar ou para proteger seu CPF.</p>
+              <div class="sos-tip">
+                💡 Caso precise de ajuda imediata da polícia, ligue gratuitamente para o telefone <strong>190</strong>.
+              </div>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+      <p>Desenvolvido com ❤️ para a segurança e acolhimento da melhor idade.</p>
+      <p style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.8;">Este aplicativo funciona de forma 100% privada e segura. Nenhum dos seus dados é coletado ou enviado pela internet.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

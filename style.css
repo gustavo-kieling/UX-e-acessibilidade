@@ -1,0 +1,567 @@
+ /* -----------------------------------------
+       CONFIGURAÇÕES E VARIÁVEIS DE DESIGN
+       ----------------------------------------- */
+ :root {
+     /* Cores Padrão (Tema Claro e Acolhedor) */
+     --bg-primary: #f8fafc;
+     --bg-secondary: #f1f5f9;
+     --card-bg: #ffffff;
+     --text-primary: #0f172a;
+     --text-secondary: #334155;
+     --accent-color: #0284c7;
+     --accent-hover: #0369a1;
+     --accent-light: #e0f2fe;
+     --success-color: #15803d;
+     --success-bg: #dcfce7;
+     --warning-color: #b91c1c;
+     --warning-bg: #fee2e2;
+     --border-color: #cbd5e1;
+
+     /* Tipografia Base (Grande por padrão para facilitar a leitura) */
+     --font-base-size: 1.25rem;
+     /* 20px */
+     --font-title-size: 2.2rem;
+     --font-subtitle-size: 1.6rem;
+     --line-height: 1.6;
+     --border-radius: 16px;
+     --spacing-unit: 1.5rem;
+ }
+
+ /* -----------------------------------------
+       HACK DE ACESSIBILIDADE EM PURO CSS
+       ----------------------------------------- */
+ /* Checkbox de Alto Contraste */
+ #contrast-checkbox,
+ #zoom-checkbox {
+     position: absolute;
+     opacity: 0;
+     width: 0;
+     height: 0;
+     z-index: -1;
+ }
+
+ /* Ação do Alto Contraste */
+ #contrast-checkbox:checked~.app-wrapper {
+     --bg-primary: #000000;
+     --bg-secondary: #121212;
+     --card-bg: #1e1e1e;
+     --text-primary: #ffffff;
+     --text-secondary: #e2e8f0;
+     --accent-color: #facc15;
+     /* Amarelo de alto contraste */
+     --accent-hover: #eab308;
+     --accent-light: #2e2e00;
+     --success-color: #4ade80;
+     --success-bg: #14532d;
+     --warning-color: #f87171;
+     --warning-bg: #7f1d1d;
+     --border-color: #e2e8f0;
+ }
+
+ /* Ação de Aumento de Texto (Zoom) */
+ #zoom-checkbox:checked~.app-wrapper {
+     --font-base-size: 1.6rem;
+     /* Texto ainda maior */
+     --font-title-size: 2.8rem;
+     --font-subtitle-size: 2.1rem;
+ }
+
+ /* Estilos Globais */
+ * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ body {
+     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+     background-color: #f1f5f9;
+     color: #0f172a;
+ }
+
+ .app-wrapper {
+     background-color: var(--bg-primary);
+     color: var(--text-primary);
+     min-height: 100vh;
+     font-size: var(--font-base-size);
+     line-height: var(--line-height);
+     transition: background-color 0.2s, color 0.2s, font-size 0.2s;
+     padding-bottom: 5rem;
+ }
+
+ /* Container Principal centralizado e legível */
+ .container {
+     max-width: 800px;
+     margin: 0 auto;
+     padding: var(--spacing-unit);
+ }
+
+ /* -----------------------------------------
+       BARRA DE ACESSIBILIDADE FIXA (TOPO)
+       ----------------------------------------- */
+ .accessibility-bar {
+     position: sticky;
+     top: 0;
+     background-color: var(--card-bg);
+     border-bottom: 3px solid var(--accent-color);
+     padding: 0.75rem 1rem;
+     z-index: 100;
+     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+ }
+
+ .accessibility-container {
+     max-width: 800px;
+     margin: 0 auto;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 0.75rem;
+ }
+
+ .bar-title {
+     font-size: 0.95rem;
+     font-weight: bold;
+     color: var(--text-secondary);
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+ }
+
+ .btn-group {
+     display: flex;
+     gap: 0.75rem;
+ }
+
+ /* Botões Grandes e Fáceis de Clicar */
+ .acc-btn {
+     display: inline-flex;
+     align-items: center;
+     gap: 0.5rem;
+     background-color: var(--bg-secondary);
+     color: var(--text-primary);
+     border: 2px solid var(--border-color);
+     padding: 0.75rem 1.25rem;
+     border-radius: 50px;
+     font-size: 1rem;
+     font-weight: bold;
+     cursor: pointer;
+     user-select: none;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     transition: all 0.2s ease;
+ }
+
+ .acc-btn:hover {
+     border-color: var(--accent-color);
+     background-color: var(--accent-light);
+ }
+
+ /* Marcador ativo de quando o botão está pressionado */
+ #contrast-checkbox:checked~.app-wrapper .btn-contrast,
+ #zoom-checkbox:checked~.app-wrapper .btn-zoom {
+     background-color: var(--accent-color);
+     color: var(--bg-primary);
+     border-color: var(--accent-color);
+ }
+
+ /* -----------------------------------------
+       CABEÇALHO DO APLICATIVO
+       ----------------------------------------- */
+ header {
+     text-align: center;
+     padding: 2.5rem 1rem 1.5rem 1rem;
+     background: linear-gradient(135deg, var(--accent-light) 0%, var(--bg-primary) 100%);
+     border-radius: 0 0 var(--border-radius) var(--border-radius);
+     margin-bottom: 2rem;
+     border-bottom: 2px solid var(--border-color);
+ }
+
+ .logo-container {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     width: 80px;
+     height: 80px;
+     border-radius: 50%;
+     background-color: var(--accent-color);
+     color: #ffffff;
+     margin-bottom: 1rem;
+     box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+ }
+
+ h1 {
+     font-size: var(--font-title-size);
+     color: var(--text-primary);
+     margin-bottom: 0.5rem;
+     line-height: 1.2;
+ }
+
+ .subtitle {
+     font-size: 1.25rem;
+     color: var(--text-secondary);
+     max-width: 600px;
+     margin: 0 auto;
+ }
+
+ /* -----------------------------------------
+       MENUS E ATALHOS RÁPIDOS
+       ----------------------------------------- */
+ .quick-menu {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 1rem;
+     margin-bottom: 2.5rem;
+ }
+
+ @media (max-width: 480px) {
+     .quick-menu {
+         grid-template-columns: 1fr;
+     }
+ }
+
+ .menu-card {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     text-align: center;
+     padding: 1.5rem;
+     background-color: var(--card-bg);
+     border: 3px solid var(--border-color);
+     border-radius: var(--border-radius);
+     text-decoration: none;
+     color: var(--text-primary);
+     font-weight: bold;
+     transition: transform 0.2s, border-color 0.2s;
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+ }
+
+ .menu-card:hover {
+     border-color: var(--accent-color);
+     transform: translateY(-3px);
+ }
+
+ .menu-card svg {
+     width: 48px;
+     height: 48px;
+     margin-bottom: 0.75rem;
+     color: var(--accent-color);
+ }
+
+ .menu-card.sos-card {
+     border-color: var(--warning-color);
+ }
+
+ .menu-card.sos-card:hover {
+     background-color: var(--warning-bg);
+ }
+
+ .menu-card.sos-card svg {
+     color: var(--warning-color);
+ }
+
+ /* -----------------------------------------
+       SEÇÕES DE CONTEÚDO (CARDS)
+       ----------------------------------------- */
+ section {
+     background-color: var(--card-bg);
+     border-radius: var(--border-radius);
+     padding: var(--spacing-unit);
+     margin-bottom: 2.5rem;
+     border: 2px solid var(--border-color);
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+     scroll-margin-top: 100px;
+     /* Ajuda a focar ao clicar no link âncora */
+ }
+
+ .section-header {
+     display: flex;
+     align-items: center;
+     gap: 0.75rem;
+     margin-bottom: 1.5rem;
+     border-bottom: 3px solid var(--accent-color);
+     padding-bottom: 0.75rem;
+ }
+
+ .section-header svg {
+     width: 36px;
+     height: 36px;
+     color: var(--accent-color);
+     flex-shrink: 0;
+ }
+
+ h2 {
+     font-size: var(--font-subtitle-size);
+     color: var(--text-primary);
+ }
+
+ p {
+     margin-bottom: 1.25rem;
+     color: var(--text-secondary);
+ }
+
+ /* -----------------------------------------
+       DICAS EXPANSÍVEIS (ACCORDIONS)
+       ----------------------------------------- */
+ details {
+     background-color: var(--bg-secondary);
+     border: 2px solid var(--border-color);
+     border-radius: var(--border-radius);
+     margin-bottom: 1rem;
+     overflow: hidden;
+     transition: all 0.2s;
+ }
+
+ summary {
+     padding: 1.25rem;
+     font-weight: bold;
+     cursor: pointer;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     list-style: none;
+     /* Esconde a seta padrão */
+     user-select: none;
+ }
+
+ /* Criação de uma seta personalizada e grande */
+ summary::after {
+     content: "➕";
+     font-size: 1.2rem;
+     color: var(--accent-color);
+     transition: transform 0.2s;
+ }
+
+ details[open] {
+     border-color: var(--accent-color);
+     background-color: var(--card-bg);
+ }
+
+ details[open] summary {
+     border-bottom: 2px solid var(--border-color);
+     background-color: var(--accent-light);
+ }
+
+ details[open] summary::after {
+     content: "➖";
+ }
+
+ .details-content {
+     padding: var(--spacing-unit);
+ }
+
+ .tip-highlight {
+     background-color: var(--accent-light);
+     border-left: 6px solid var(--accent-color);
+     padding: 1rem;
+     border-radius: 4px;
+     margin-top: 1rem;
+     font-weight: 500;
+ }
+
+ /* -----------------------------------------
+       SIMULADOR "FATO OU FAKE" (SEM JAVASCRIPT)
+       ----------------------------------------- */
+ .quiz-card {
+     background-color: var(--bg-secondary);
+     border-radius: var(--border-radius);
+     padding: 1.5rem;
+     margin-top: 1.5rem;
+     border: 2px dashed var(--border-color);
+ }
+
+ .quiz-scenario {
+     background-color: var(--card-bg);
+     border: 2px solid var(--border-color);
+     border-radius: 8px;
+     padding: 1rem;
+     margin-bottom: 1.5rem;
+     font-style: italic;
+     color: var(--text-secondary);
+     position: relative;
+ }
+
+ .quiz-scenario::before {
+     content: "✉️ Exemplo de mensagem recebida:";
+     display: block;
+     font-weight: bold;
+     font-style: normal;
+     font-size: 0.95rem;
+     color: var(--accent-color);
+     margin-bottom: 0.5rem;
+ }
+
+ .quiz-options {
+     display: flex;
+     flex-direction: column;
+     gap: 1rem;
+ }
+
+ /* Escondendo os inputs radio padrão */
+ .quiz-input {
+     position: absolute;
+     opacity: 0;
+     width: 0;
+     height: 0;
+ }
+
+ /* Criando botões de opção gigantes e confortáveis */
+ .quiz-label {
+     display: block;
+     padding: 1.25rem;
+     background-color: var(--card-bg);
+     border: 3px solid var(--border-color);
+     border-radius: var(--border-radius);
+     cursor: pointer;
+     font-weight: bold;
+     transition: all 0.2s;
+     text-align: left;
+ }
+
+ .quiz-label:hover {
+     border-color: var(--accent-color);
+     background-color: var(--accent-light);
+ }
+
+ /* Feedback visual de Selecionado */
+ .quiz-input:checked+.quiz-label {
+     border-color: var(--accent-color);
+     box-shadow: 0 0 0 3px var(--accent-light);
+ }
+
+ /* Controle de exibição dos painéis de resultado */
+ .result-box {
+     display: none;
+     margin-top: 1.5rem;
+     padding: 1.5rem;
+     border-radius: var(--border-radius);
+     animation: fadeIn 0.3s ease-in-out;
+ }
+
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+         transform: translateY(5px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .result-box.correct {
+     background-color: var(--success-bg);
+     border: 3px solid var(--success-color);
+     color: var(--success-color);
+ }
+
+ .result-box.wrong {
+     background-color: var(--warning-bg);
+     border: 3px solid var(--warning-color);
+     color: var(--warning-color);
+ }
+
+ /* HACKS CSS para revelar as respostas corretas ou incorretas */
+ #q1-correct:checked~.res-q1-correct,
+ #q1-wrong:checked~.res-q1-wrong,
+ #q2-correct:checked~.res-q2-correct,
+ #q2-wrong:checked~.res-q2-wrong {
+     display: block;
+ }
+
+ /* -----------------------------------------
+       DICIONÁRIO DIGITAL (GLOSSÁRIO)
+       ----------------------------------------- */
+ .dictionary-grid {
+     display: grid;
+     grid-template-columns: 1fr;
+     gap: 1rem;
+ }
+
+ @media (min-width: 600px) {
+     .dictionary-grid {
+         grid-template-columns: 1fr 1fr;
+     }
+ }
+
+ .term-card {
+     background-color: var(--bg-secondary);
+     border-left: 6px solid var(--accent-color);
+     padding: 1.25rem;
+     border-radius: 0 var(--border-radius) var(--border-radius) 0;
+ }
+
+ .term-title {
+     font-weight: bold;
+     font-size: 1.3rem;
+     color: var(--text-primary);
+     margin-bottom: 0.5rem;
+ }
+
+ /* -----------------------------------------
+       ÁREA SOS (O QUE FAZER SE CAIR EM UM GOLPE)
+       ----------------------------------------- */
+ .sos-container {
+     background-color: var(--warning-bg);
+     border: 3px solid var(--warning-color);
+ }
+
+ .sos-header {
+     border-bottom-color: var(--warning-color);
+ }
+
+ .sos-header svg {
+     color: var(--warning-color);
+ }
+
+ .sos-steps {
+     list-style: none;
+ }
+
+ .sos-step {
+     display: flex;
+     gap: 1rem;
+     margin-bottom: 1.5rem;
+     background-color: var(--card-bg);
+     padding: 1.25rem;
+     border-radius: var(--border-radius);
+     border: 2px solid var(--border-color);
+ }
+
+ .sos-number {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     width: 40px;
+     height: 40px;
+     border-radius: 50%;
+     background-color: var(--warning-color);
+     color: #ffffff;
+     font-weight: bold;
+     flex-shrink: 0;
+ }
+
+ .sos-text h3 {
+     font-size: 1.2rem;
+     margin-bottom: 0.25rem;
+ }
+
+ .sos-tip {
+     font-size: 0.95rem;
+     background-color: #fffbeb;
+     border: 2px solid #fef3c7;
+     color: #b45309;
+     padding: 0.75rem 1rem;
+     border-radius: 8px;
+     margin-top: 0.5rem;
+     font-weight: 500;
+ }
+
+ /* Rodapé */
+ footer {
+     text-align: center;
+     padding: 2rem 1rem;
+     color: var(--text-secondary);
+     font-size: 0.95rem;
+     border-top: 1px solid var(--border-color);
+     margin-top: 3rem;
+ }
